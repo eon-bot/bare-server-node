@@ -1,4 +1,4 @@
-import type { LookupOneOptions } from 'node:dns';
+import type { LookupOptions } from 'node:dns';
 import EventEmitter from 'node:events';
 import { readFileSync } from 'node:fs';
 import type {
@@ -145,10 +145,10 @@ export interface Options {
 	 */
 	lookup: (
 		hostname: string,
-		options: LookupOneOptions,
+		options: LookupOptions,
 		callback: (
 			err: NodeJS.ErrnoException | null,
-			address: string,
+			address: string | import('node:dns').LookupAddress[],
 			family: number,
 		) => void,
 	) => void;
